@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>전형노트</title>
+<meta name="description" content="탁구 경기·레슨 기록과 AI 코칭 노트 · 제작 홍진선">
+<meta name="author" content="홍진선">
+<meta name="theme-color" content="#1f1c1d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="전형노트">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- 제작: 홍진선 · 허락 없이 복사·재배포 금지 -->
+<header>
+  <div class="hrow">
+    <div class="brand">전형노트<small id="hSub">탁구 경기·레슨 코칭 노트</small></div>
+    <button type="button" class="hbtn" id="hSet" aria-label="설정">설정</button>
+  </div>
+  <a href="#progress" class="grow" id="grow" hidden></a>
+</header>
+
+<!-- 사용 코드 입력 -->
+<section id="gate" class="gate" hidden>
+  <div class="card">
+    <div class="brand big">전형노트</div>
+    <p>이 앱은 제작자 <b>홍진선</b>의 허락을 받은 분만 쓸 수 있습니다. 받은 <b>사용 코드</b>를 붙여 넣어 주세요.</p>
+    <div class="field"><label class="lbl" for="gCode">사용 코드</label><textarea id="gCode" style="min-height:90px" placeholder="받은 코드를 그대로 붙여 넣으세요" autocomplete="off" spellcheck="false"></textarea></div>
+    <button class="btn" type="button" id="gOk">확인</button>
+    <div id="gMsg"></div>
+    <p class="muted">코드가 없으면 홍진선 님께 사용 허락을 요청해 주세요. 코드는 받은 본인만 쓰고 다른 사람에게 넘기지 말아 주세요.</p>
+    <p class="copy">제작: 홍진선 · 허락 없이 복사·배포 금지</p>
+  </div>
+</section>
+
+<main id="main" hidden>
+  <div id="status" class="notice" hidden></div>
+
+  <!-- 경기 -->
+  <section class="view" id="v-match">
+    <div id="mResume"></div>
+    <div class="card" id="mSetup">
+      <h2>경기 기록하기</h2>
+      <div class="field"><span class="lbl">경기 구분</span><div class="seg" id="mKind"><button type="button" data-v="리그" class="on">동호회 리그</button><button type="button" data-v="번외">번외·친선</button><button type="button" data-v="연습">연습경기</button><button type="button" data-v="대회">대회</button></div></div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="mDate">경기일</label><input type="date" id="mDate"></div>
+        <div class="field"><span class="lbl">경기 방식</span><div class="seg" id="mFmt"><button type="button" data-v="5" class="on">5전 3선승</button><button type="button" data-v="3">3전 2선승</button><button type="button" data-v="1">단판</button></div></div>
+      </div>
+      <div class="field"><label class="lbl" for="mOpp">상대</label><select id="mOpp"></select></div>
+      <div class="pgrp" id="mNew">
+        <div class="grid2">
+          <div class="field"><label class="lbl" for="mnName">이름</label><input id="mnName" placeholder="예: 김민수"></div>
+          <div class="field"><span class="lbl">부수 · 구분을 먼저 고르세요</span><div class="row" style="flex-wrap:nowrap"><select id="mnCat" aria-label="상대 부수 구분"><option>동호회</option><option>지역</option><option>오픈</option></select><select id="mnDiv" aria-label="상대 부수"><option value="">모름</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label class="lbl" for="mnSex">성별</label><select id="mnSex"><option value="">모름</option><option>남</option><option>여</option></select></div>
+          <div class="field"><label class="lbl" for="mnHand">주사용손</label><select id="mnHand"><option value="">모름</option><option>오른손</option><option>왼손</option></select></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label class="lbl" for="mnGrip">그립</label><select id="mnGrip"><option value="">모름</option><option>쉐이크</option><option>펜홀더</option><option>중펜</option></select></div>
+          <div class="field"><label class="lbl" for="mnBirth">출생연도</label><input id="mnBirth" inputmode="numeric" placeholder="예: 1970"></div>
+        </div>
+      </div>
+      <div id="mProfile"></div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="mStyle">상대 전형</label><select id="mStyle"><option value="">모름</option><option>공격형</option><option>올라운드</option><option>수비형(블록)</option><option>수비형(커트)</option><option>전진속공</option></select></div>
+        <div class="field"><label class="lbl" for="mRub">상대 러버</label><select id="mRub"><option value="">모름</option><option>양면 평면</option><option>숏핌 혼합</option><option>롱핌 혼합</option><option>안티 혼합</option></select></div>
+      </div>
+      <div class="field"><label class="lbl" for="mRacket">사용 라켓</label><select id="mRacket"></select></div>
+      <div class="field"><label class="lbl" for="mHc">핸디 · 게임마다 접고 시작</label><select id="mHc"></select><p class="muted" id="mHcNote"></p></div>
+      <div class="field"><span class="lbl">첫 서브</span><div class="seg" id="mServe"><button type="button" data-v="me" class="on">내가 먼저</button><button type="button" data-v="opp">상대가 먼저</button></div></div>
+      <div id="mMsg"></div>
+      <button class="btn" id="mStart" type="button">경기 시작</button>
+      <p class="muted">포인트마다 득점·실점만 누르면 됩니다. 원인과 득점 패턴은 고르고 싶을 때만 고르세요. 서브 순서는 첫 서브를 고른 사람부터, 핸디를 포함한 점수판 점수 합이 짝수가 될 때마다 바뀌고, 10:10부터는 1점마다 바뀝니다. 게임마다 첫 서버가 바뀝니다.</p>
+    </div>
+    <div id="mLive" hidden></div>
+    <div class="card">
+      <h2>탁우회 경기기록 가져오기</h2>
+      <p class="muted">탁우회 경기기록 앱 → <b>분석</b> 탭 → 선수에서 나를 고르고 <b>전형노트로 보내기 → 복사</b>를 누른 뒤 여기에 붙여 넣으세요. 같은 경기는 다시 가져와도 한 번만 들어가고 점수만 갱신됩니다. 득점 순서와 원인을 기록한 경기는 원인도 함께 들어옵니다.</p>
+      <textarea id="twText" style="min-height:70px" placeholder="여기에 붙여 넣기" spellcheck="false"></textarea>
+      <div class="row"><button class="btn" type="button" id="twGo">가져오기</button><span class="muted" id="twInfo"></span></div>
+      <div id="twMsg"></div>
+    </div>
+    <div class="card">
+      <div class="row between"><h2>내 경기 기록</h2><span class="muted" id="mCount"></span></div>
+      <div class="seg" id="mFilter"><button type="button" class="on" data-v="all">전체</button><button type="button" data-v="리그">리그</button><button type="button" data-v="etc">번외·연습·대회</button></div>
+      <div id="mList"></div>
+    </div>
+  </section>
+
+  <!-- 진척 -->
+  <section class="view" id="v-progress" hidden>
+    <div class="card" id="growCard"></div>
+    <div class="card">
+      <h2>내 전형 진척</h2>
+      <div class="road" id="road"></div>
+      <div class="seg" id="pKind"><button type="button" class="on" data-v="all">모든 경기</button><button type="button" data-v="리그">리그만</button><button type="button" data-v="대회">대회만</button></div>
+      <div class="kpis" id="kpis"></div>
+      <p class="muted" id="kpiNote"></p>
+    </div>
+    <div class="card"><h2>상대 부수별 결과</h2><div class="tbl" id="byDiv"></div></div>
+    <div class="card"><h2>상대 유형별 결과</h2><div class="tbl" id="byType"></div></div>
+    <div class="card"><h2>경기일별 흐름</h2><div class="chart" id="trend"></div><p class="muted">막대 = 그날 경기 승률(숫자는 승-패), 점 = 게임 득실률.</p></div>
+    <div class="card"><h2>득점 패턴과 약점</h2><p class="muted">경기 기록에서 원인을 고른 포인트만 집계합니다.</p><div id="patBox"></div><div id="weakBox"></div></div>
+    <div class="card">
+      <div class="row between"><h2>AI 진척 평가</h2><button class="btn small" id="progBtn" type="button">지금 평가 받기</button></div>
+      <p class="muted" id="progSrc"></p>
+      <div id="progOut"><p class="empty">위 집계와 최근 일지를 묶어 구역별 수행도, 승급 준비도, 다음 주 교정어를 받습니다.</p></div>
+      <div id="opBox" class="box" hidden>
+        <h4>이 평가에 대한 내 의견</h4>
+        <textarea id="opText" style="min-height:90px;background:var(--card)" placeholder="예: 3구 공격은 레슨에서 10개 중 7개 들어갔어요. 경기에서 안 나온 건 상대가 짧게 받았기 때문이에요."></textarea>
+        <div class="row"><button class="btn dark" id="opBtn" type="button">의견 반영해 다시 평가</button></div>
+      </div>
+      <div id="progHist"></div>
+    </div>
+    <div class="card">
+      <div class="row between"><h2>주별 기록</h2><button class="btn small" id="wSave" type="button">이번 주 저장</button></div>
+      <p class="muted" id="wInfo"></p>
+      <div id="wList"></div>
+    </div>
+    <div class="card">
+      <h2>A4 이미지 만들기</h2>
+      <p class="muted">진척 집계와 평가 가운데 원하는 것만 골라 A4 세로 이미지로 만듭니다. 배경은 만드는 달의 계절입니다.</p>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="iFrom">시작일 · 비우면 처음부터</label><input type="date" id="iFrom"></div>
+        <div class="field"><label class="lbl" for="iTo">종료일 · 비우면 지금까지</label><input type="date" id="iTo"></div>
+      </div>
+      <div class="checks" id="iItems">
+        <label><input type="checkbox" value="kpi" checked> 요약 지표</label>
+        <label><input type="checkbox" value="div" checked> 상대 부수별</label>
+        <label><input type="checkbox" value="type"> 상대 유형별</label>
+        <label><input type="checkbox" value="games"> 경기 목록</label>
+        <label><input type="checkbox" value="pat" checked> 득점 패턴</label>
+        <label><input type="checkbox" value="weak" checked> 약점·실점 원인</label>
+        <label><input type="checkbox" value="eval" checked> AI 진척 평가</label>
+      </div>
+      <div class="row"><button class="btn" type="button" id="iMake">이미지 만들기</button></div>
+      <div id="iOut"></div>
+    </div>
+  </section>
+
+  <!-- 분석 -->
+  <section class="view" id="v-analysis" hidden>
+    <div class="card">
+      <h2>세부 분석</h2>
+      <p class="muted">분석할 경기·일지·영상 기록을 고르고 관점을 정하면, AI가 고른 자료만 놓고 분석합니다.</p>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="aFrom">시작일</label><input type="date" id="aFrom"></div>
+        <div class="field"><label class="lbl" for="aTo">종료일</label><input type="date" id="aTo"></div>
+      </div>
+      <div class="seg" id="aQuick"><button type="button" data-v="7">최근 1주</button><button type="button" data-v="28" class="on">최근 4주</button><button type="button" data-v="all">전체 기간</button></div>
+      <div id="aPick" class="col"></div>
+      <div class="field"><span class="lbl">분석 관점</span><div class="seg" id="aFocus"></div></div>
+      <div class="field"><label class="lbl" for="aQ">더 알고 싶은 것 (선택)</label><textarea id="aQ" style="min-height:70px" placeholder="예: 왼손 상대에게 왜 계속 지는가? 레슨에서 배운 3구 공격이 경기에서 나오는가?"></textarea></div>
+      <div class="row"><button class="btn" id="aRun" type="button">선택한 자료로 분석</button><span class="muted" id="aCount"></span></div>
+      <div id="aLive"></div>
+    </div>
+    <div class="card"><div class="row between"><h2>저장된 분석</h2><span class="muted" id="aSavedN"></span></div><div id="aList"></div></div>
+  </section>
+
+  <!-- 일지 -->
+  <section class="view" id="v-lesson" hidden>
+    <div class="card">
+      <div class="seg" id="lType"><button type="button" class="on" data-v="lesson">레슨 기록하기</button><button type="button" data-v="practice">연습 기록하기</button></div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="lDate">날짜</label><input type="date" id="lDate"></div>
+        <div class="field" id="lRoundWrap"><label class="lbl" for="lRound">월간 회차</label><input id="lRound" inputmode="numeric" placeholder="예: 3"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="lKind">구분</label><select id="lKind"></select></div>
+        <div class="field"><label class="lbl" for="lCond">컨디션</label><select id="lCond"><option value="">말하지 않음</option><option>좋음</option><option>보통</option><option>피곤</option><option>통증 있음</option></select></div>
+      </div>
+      <div class="field"><label class="lbl" for="lCondNote">몸 상태·장비 변경 (선택)</label><input id="lCondNote" placeholder="예: 오른쪽 어깨 묵직함, 새 러버 첫 사용"></div>
+      <div class="field"><label class="lbl" for="lRacket">사용 라켓</label><select id="lRacket"></select></div>
+      <div class="field"><label class="lbl" for="lMemo" id="lMemoLbl">레슨 메모 · 코치 말, 한 것, 잘된 것, 안 된 것</label>
+        <textarea id="lMemo" placeholder="예: 백 코너 서브 후 포 대각 3구. 코치님이 '발 먼저 놓고 쳐라'고 하심. 직선 친 뒤 복귀가 늦어서 백으로 오는 공 놓침. 연습게임 2경기."></textarea>
+        <p class="muted">휴대폰 키보드의 마이크 버튼을 눌러 말로 입력할 수도 있습니다.</p></div>
+      <div class="row"><button class="btn" id="lSave" type="button">AI로 일지 정리하기</button><button class="btn ghost" id="lSaveRaw" type="button">메모만 저장</button></div>
+      <p class="muted">AI가 핵심 교정어, 훈련 기록, 잘된 동작, 실패 원인, 적용 수준, 다음 레슨 요청, 집에서 할 숙제로 정리합니다. 말하지 않은 횟수와 코치 발언은 만들지 않습니다.</p>
+      <div id="lMsg"></div>
+    </div>
+    <div class="card"><div class="row between"><h2>레슨·연습 일지</h2><span class="muted" id="lCount"></span></div><div class="seg" id="lFilter"><button type="button" class="on" data-v="all">전체</button><button type="button" data-v="lesson">레슨</button><button type="button" data-v="practice">연습</button></div><div id="lList"></div></div>
+    <div class="card">
+      <h2>일지 A4 이미지 만들기</h2>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="jFrom">시작일 · 비우면 처음부터</label><input type="date" id="jFrom"></div>
+        <div class="field"><label class="lbl" for="jTo">종료일 · 비우면 지금까지</label><input type="date" id="jTo"></div>
+      </div>
+      <div class="seg" id="jMode"><button type="button" data-v="brief" class="on">요약형</button><button type="button" data-v="full">상세형</button></div>
+      <div class="row"><button class="btn" type="button" id="jMake">일지 이미지 만들기</button><span class="muted" id="jCount"></span></div>
+      <div id="jOut"></div>
+    </div>
+  </section>
+
+  <!-- 장비 -->
+  <section class="view" id="v-gear" hidden>
+    <div class="card"><div class="row between"><h2>보유·사용 장비</h2><button class="btn small" type="button" id="gReview">AI 적합성 검토</button></div><div id="gearList"></div><div id="gLive"></div></div>
+    <div class="card">
+      <h2 id="gFormT">장비 추가</h2>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="gKind">종류</label><select id="gKind"><option>완성 라켓 조합</option><option>블레이드</option><option>러버</option><option>신발·기타</option></select></div>
+        <div class="field"><label class="lbl" for="gState">상태</label><select id="gState"><option>사용 중</option><option>보유</option><option>검토 중</option><option>과거 사용</option></select></div>
+      </div>
+      <div class="field"><label class="lbl" for="gName">이름</label><input id="gName" placeholder="예: 블레이드 + FH 러버 / BH 러버"></div>
+      <div class="field"><label class="lbl" for="gSpec">사양</label><input id="gSpec" placeholder="예: FH 2.0mm 점착, BH 맥스, 완성 185g"></div>
+      <div class="field"><label class="lbl" for="gNote">느낌·메모</label><textarea id="gNote" style="min-height:80px" placeholder="예: 포핸드 드라이브 회전 좋음, 블록이 튐"></textarea></div>
+      <div class="row"><button class="btn" id="gAdd" type="button">추가</button><button class="btn ghost" id="gCancel" type="button" hidden>취소</button></div>
+    </div>
+  </section>
+
+  <!-- Q&A -->
+  <section class="view" id="v-qa" hidden>
+    <div class="card">
+      <h2>탁구 Q&amp;A</h2>
+      <div class="seg" id="qCat"><button type="button" class="on" data-v="규칙">규칙</button><button type="button" data-v="기술">기술</button><button type="button" data-v="전술">전술</button><button type="button" data-v="장비">장비</button><button type="button" data-v="몸 관리">몸 관리</button></div>
+      <div class="field"><label class="lbl" for="qText">질문</label><textarea id="qText" style="min-height:80px" placeholder="예: 서브 토스는 몇 cm 이상 올려야 하나요?"></textarea></div>
+      <div class="field"><label class="lbl" for="qImg">사진 첨부 (선택, 3장까지)</label><input type="file" id="qImg" accept="image/*" multiple><div class="frames" id="qPrev"></div></div>
+      <div class="row"><button class="btn" id="qAsk" type="button">질문하기</button></div>
+      <div id="qLive"></div>
+    </div>
+    <div class="card"><div class="row between"><h2>지난 질문</h2><input id="qFind" class="find" placeholder="검색"></div><div id="qList"></div></div>
+    <div class="card">
+      <h2>자료실</h2>
+      <p class="muted">레슨 사진, 기술 정리 글, 참고할 유튜브 영상 주소를 모아 둡니다.</p>
+      <div class="seg" id="libType"><button type="button" class="on" data-v="text">글</button><button type="button" data-v="image">이미지</button><button type="button" data-v="youtube">유튜브·링크</button></div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="libTitle">제목</label><input id="libTitle" placeholder="예: 백드라이브 타점 정리"></div>
+        <div class="field"><label class="lbl" for="libCat">분류</label><select id="libCat"><option>규칙</option><option>기술</option><option>전술</option><option>장비</option><option>몸 관리</option><option>기타</option></select></div>
+      </div>
+      <div class="field" id="libUrlF" hidden><label class="lbl" for="libUrl">주소</label><input id="libUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=… 또는 https://youtu.be/…"></div>
+      <div class="field" id="libImgF" hidden><label class="lbl" for="libImg">이미지 (여러 장 가능)</label><input id="libImg" type="file" accept="image/*" multiple><div class="frames" id="libPrev"></div></div>
+      <div class="field"><label class="lbl" for="libBody">내용·메모</label><textarea id="libBody" style="min-height:80px" placeholder="예: 코치님 설명 정리, 영상에서 볼 장면(2:15 백드라이브)"></textarea></div>
+      <div class="row"><button class="btn" id="libAdd" type="button">자료 저장</button></div>
+    </div>
+    <div class="card">
+      <div class="row between"><h2>보관한 자료</h2><input id="libFind" class="find" placeholder="검색"></div>
+      <div class="seg" id="libFilter"><button type="button" class="on" data-v="all">전체</button><button type="button" data-v="text">글</button><button type="button" data-v="image">이미지</button><button type="button" data-v="youtube">영상·링크</button></div>
+      <div id="libList"></div>
+    </div>
+  </section>
+
+  <!-- 영상 -->
+  <section class="view" id="v-video" hidden>
+    <div class="card">
+      <h2>영상 분석실</h2>
+      <p class="muted">영상을 고르면 이 휴대폰에서만 재생됩니다. 분석할 장면에서 멈춰 '장면 담기'로 최대 6장을 고르면 그 장면들이 AI에게 갑니다. 영상 파일은 저장되지 않고 담은 장면과 분석만 남습니다.</p>
+      <div class="field"><label class="lbl" for="vFile">영상 파일</label><input type="file" id="vFile" accept="video/*"></div>
+      <div id="vPlayer" hidden>
+        <video id="vEl" playsinline controls></video>
+        <div class="row" style="margin-top:8px">
+          <button class="btn ghost small" type="button" data-step="-0.1">◀ 0.1초</button>
+          <button class="btn ghost small" type="button" data-step="-0.033">◀ 1프레임</button>
+          <button class="btn ghost small" type="button" data-step="0.033">1프레임 ▶</button>
+          <button class="btn ghost small" type="button" data-step="0.1">0.1초 ▶</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <div class="seg" id="vRate"><button type="button" data-v="0.25">0.25배</button><button type="button" data-v="0.5">0.5배</button><button type="button" class="on" data-v="1">1배</button></div>
+          <button class="btn dark small" type="button" id="vGrab">장면 담기</button>
+        </div>
+      </div>
+      <div class="frames" id="vFrames"></div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="vTitle">제목</label><input id="vTitle" placeholder="예: 11/5 리그 3게임"></div>
+        <div class="field"><label class="lbl" for="vFocus">보고 싶은 것</label><select id="vFocus"><option>포핸드 드라이브</option><option>백드라이브·백핸드</option><option>서브와 3구</option><option>리시브</option><option>풋워크·복귀</option><option>경기 운영 전체</option></select></div>
+      </div>
+      <div class="field"><label class="lbl" for="vNote">장면 설명 (선택)</label><textarea id="vNote" style="min-height:70px" placeholder="예: 1~3장은 포 대각 3구, 4~6장은 결정 뒤 복귀"></textarea></div>
+      <div class="row"><button class="btn" id="vAsk" type="button" disabled>AI 분석 받고 저장</button><button class="btn ghost" id="vKeep" type="button" disabled>장면만 저장</button><span class="muted" id="vHint">장면을 1장 이상 담으세요.</span></div>
+      <div id="vLive"></div>
+    </div>
+    <div class="card"><div class="row between"><h2>영상 분석 기록</h2><span class="muted" id="vCount"></span></div><div id="vList"></div></div>
+  </section>
+
+  <!-- 설정 -->
+  <section class="view" id="v-settings" hidden>
+    <div class="card" id="welcome" hidden>
+      <h2>처음 오셨군요</h2>
+      <p>아래 <b>내 정보</b>를 적고 <b>AI 연결</b>을 마치면 시작할 수 있습니다. 내 정보는 AI가 나에게 맞춰 코칭하는 데만 쓰이고, 이 휴대폰에만 저장됩니다. 모르는 칸은 비워 두고 나중에 채워도 됩니다.</p>
+    </div>
+    <div class="card">
+      <h2>내 정보</h2>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="pName">이름 · 별명</label><input id="pName" placeholder="예: 김탁구"></div>
+        <div class="field"><label class="lbl" for="pBirth">출생연도</label><input id="pBirth" inputmode="numeric" placeholder="예: 1968"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="pSex">성별</label><select id="pSex"><option value="">말하지 않음</option><option>남</option><option>여</option></select></div>
+        <div class="field"><label class="lbl" for="pStart">탁구 시작</label><input id="pStart" placeholder="예: 2024년 3월"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="pHand">주사용손</label><select id="pHand"><option>오른손</option><option>왼손</option></select></div>
+        <div class="field"><label class="lbl" for="pGrip">그립</label><select id="pGrip"><option>쉐이크핸드</option><option>펜홀더</option><option>중펜</option></select></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="pStyleT">전형</label><select id="pStyleT"><option>공격형</option><option>올라운드</option><option>전진속공</option><option>수비형(블록)</option><option>수비형(커트)</option></select></div>
+        <div class="field"><span class="lbl">현재 부수 · 구분을 먼저 고르세요</span><div class="row" style="flex-wrap:nowrap"><select id="pCat" aria-label="현재 부수 구분"><option>동호회</option><option>지역</option><option>오픈</option></select><select id="pDiv" aria-label="현재 부수"><option value="">모름</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div></div>
+      </div>
+      <div class="field"><span class="lbl">다음 목표 부수 · 비우면 같은 구분의 한 부수 위</span><div class="row" style="flex-wrap:nowrap"><select id="pNextCat" aria-label="다음 목표 부수 구분"><option value="">자동</option><option>동호회</option><option>지역</option><option>오픈</option></select><select id="pNextDiv" aria-label="다음 목표 부수"><option value="">자동</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div></div>
+      <div class="field"><label class="lbl" for="pLevel">수준 메모 (선택)</label><input id="pLevel" placeholder="예: 동호회 5부지만 지역대회는 7부로 나감"></div>
+      <div class="field"><label class="lbl" for="pRoad">승급 단계 (→로 구분)</label><input id="pRoad" placeholder="예: 7부 → 6부 → 5부 → 4부 → 오픈 3부"></div>
+      <div class="field"><label class="lbl" for="pGoal">최종 목표</label><input id="pGoal" placeholder="예: 3년 안에 지역 4부"></div>
+      <div class="field"><label class="lbl" for="pMain">나의 주전형 설명</label><textarea id="pMain" style="min-height:80px" placeholder="예: 서브 후 3구 포핸드로 먼저 걸고, 랠리에서는 백으로 버티다 찬스 공을 포핸드로 결정한다."></textarea></div>
+      <div class="field"><span class="lbl">나의 득점 패턴 (1~3순위)</span>
+        <input id="pPat1" placeholder="1순위 예: 서브 → 3구 포핸드">
+        <input id="pPat2" placeholder="2순위 예: 리시브 백드라이브 → 포 결정">
+        <input id="pPat3" placeholder="3순위 예: 백 연결 → 돌아서기 포"></div>
+      <div class="field"><span class="lbl">나의 약점 (최대 4개)</span>
+        <input id="pWk1" placeholder="① 예: 리시브 길이 판단 지연"><input id="pWk2" placeholder="②"><input id="pWk3" placeholder="③"><input id="pWk4" placeholder="④"></div>
+      <div class="field"><label class="lbl" for="pModels">닮고 싶은 선수 (기술 모델)</label><input id="pModels" placeholder="예: 포핸드 ○○○ / 백핸드 ○○○"></div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="pCoach">코치 이름</label><input id="pCoach" placeholder="없으면 비워 두세요"></div>
+        <div class="field"><label class="lbl" for="pLessonDay">레슨 요일·시간</label><input id="pLessonDay" placeholder="예: 화·목 20분"></div>
+      </div>
+      <div class="field"><label class="lbl" for="pCoachNote">코치의 핵심 가르침</label><input id="pCoachNote" placeholder="예: 손보다 발이 먼저"></div>
+      <div class="field"><label class="lbl" for="pBody">조심할 몸 부위·건강 메모</label><input id="pBody" placeholder="예: 무릎이 약함, 어깨 수술 이력"></div>
+      <div class="row"><button class="btn" type="button" id="pSave">내 정보 저장</button></div>
+    </div>
+    <div class="card">
+      <h2>AI 연결</h2>
+      <p class="muted">Q&amp;A, 일지 정리, 분석, 영상 분석은 내 <b>API 키</b>로 AI에 연결합니다. 키는 이 휴대폰에만 저장되고, 사용한 만큼 내 API 계정에 요금이 나옵니다. <b>ChatGPT Plus 같은 월 구독과 API는 결제가 따로입니다.</b> 구독이 있어도 API 계정에 결제 수단과 크레딧을 따로 넣어야 합니다.</p>
+      <div class="field"><span class="lbl">AI 회사</span><div class="seg" id="aiProv"><button type="button" data-v="openai" class="on">ChatGPT (OpenAI)</button><button type="button" data-v="gemini">Gemini (Google)</button><button type="button" data-v="anthropic">Claude (Anthropic)</button></div><p class="muted" id="aiHelp"></p></div>
+      <div class="field"><label class="lbl" for="aiKey">API 키</label><input id="aiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-… 형태의 키"></div>
+      <div class="field"><label class="lbl" for="aiModel">모델</label><div class="row" style="flex-wrap:nowrap"><input id="aiModel" list="aiModels" spellcheck="false"><button class="btn ghost small" type="button" id="aiList">목록</button></div><datalist id="aiModels"></datalist><p class="muted">비워 두면 기본 모델을 씁니다. '목록'을 누르면 내 키로 쓸 수 있는 모델을 불러옵니다.</p></div>
+      <div class="row"><button class="btn" type="button" id="aiSave">저장하고 연결 확인</button><button class="btn ghost" type="button" id="aiDel">키 지우기</button></div>
+      <div id="aiMsg"></div>
+    </div>
+    <div class="card">
+      <h2>백업과 복원</h2>
+      <p class="muted">모든 기록은 이 휴대폰 안에만 저장됩니다. 앱을 지우거나 브라우저 데이터를 지우거나 휴대폰을 바꾸면 기록이 사라지니, <b>한 달에 한 번은 백업 파일을 내보내</b> 카카오톡 나와의 채팅, 메일, 클라우드 등에 보관해 주세요. API 키는 백업에 넣지 않습니다.</p>
+      <p class="muted" id="bkInfo"></p>
+      <div class="row"><button class="btn" type="button" id="bkOut">백업 파일 내보내기</button><label class="btn ghost" for="bkIn" style="display:inline-block">백업 파일 가져오기</label><input type="file" id="bkIn" accept=".json,application/json" hidden></div>
+      <div id="bkMsg"></div>
+    </div>
+    <div class="card">
+      <h2>사용 허락과 저작권</h2>
+      <div id="licInfo"></div>
+      <p class="muted">이 앱은 홍진선이 만들었습니다. 허락받은 본인만 사용할 수 있으며, 허락 없이 앱이나 사용 코드를 복사·배포·판매할 수 없습니다. AI 답변은 참고용이며 부상·통증은 의료진과 상의하세요.</p>
+      <p class="copy">© 2026 홍진선 · 전형노트 · 허락 없이 복사·배포 금지</p>
+    </div>
+    <div class="card">
+      <h2>모든 기록 지우기</h2>
+      <p class="muted">이 휴대폰에 저장된 경기·일지·자료·설정을 모두 지웁니다. 먼저 백업 파일을 내보내 두세요.</p>
+      <div id="rsBox"><button class="btn ghost" type="button" id="rsBtn">모든 기록 지우기</button></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" id="tabs" hidden>
+  <a href="#match" data-v="match"><b>경기</b>득점 기록</a>
+  <a href="#progress" data-v="progress"><b>진척</b>전형</a>
+  <a href="#analysis" data-v="analysis"><b>분석</b>골라 보기</a>
+  <a href="#lesson" data-v="lesson"><b>일지</b>레슨·연습</a>
+  <a href="#gear" data-v="gear"><b>장비</b>적합성</a>
+  <a href="#qa" data-v="qa"><b>Q&amp;A</b>자료실</a>
+  <a href="#video" data-v="video"><b>영상</b>분석실</a>
+</nav>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="xe" class="xeov" hidden><div class="xebox" role="dialog" aria-modal="true" aria-labelledby="xeT"><div class="row between"><h2 id="xeT">기록 고치기</h2><button type="button" class="xbtn" id="xeX" aria-label="닫기">×</button></div><div id="xeBody" class="col"></div><div class="row"><button class="btn" type="button" id="xeOk">저장</button><button class="btn ghost" type="button" id="xeNo">취소</button></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>

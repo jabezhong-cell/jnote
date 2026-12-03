@@ -1,0 +1,17 @@
+{
+  "name": "전형노트",
+  "short_name": "전형노트",
+  "description": "탁구 경기·레슨 기록과 AI 코칭 노트 · 제작 홍진선",
+  "lang": "ko",
+  "start_url": "./#match",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f2f1",
+  "theme_color": "#1f1c1d",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
